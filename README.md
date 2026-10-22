@@ -28,7 +28,7 @@ board = move(board, 'left'); // 'left' | 'right' | 'up' | 'down'
 console.log(score(board));   // points from this move
 board = spawn(board);        // put a 2 or 4 in an empty cell
 console.log(hasMoves(board));
-
-The board is represented as a 4 × 4 array, with 0 representing an empty cell.
 ```
+
+The board is a 4×4 array. `0` is an empty cell.
 
