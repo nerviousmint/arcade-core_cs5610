@@ -15,7 +15,7 @@ npm install @yourname/arcade-core
 ## Call
 
 ```js
-import { move, spawn, hasMoves, score } from '@yourname/arcade-core';
+import { move, spawn, hasMoves, score } from '@irensuzy/arcade-core';
 
 let board = [
   [2, 0, 2, 2],
