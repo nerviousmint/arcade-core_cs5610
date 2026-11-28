@@ -9,7 +9,7 @@ Requires Node.js.
 From another project:
 
 ```bash
-npm install @yourname/arcade-core
+npm install @irensuzy/arcade-core
 ```
 
 ## Call

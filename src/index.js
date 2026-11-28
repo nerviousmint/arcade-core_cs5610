@@ -85,3 +85,5 @@ export function hasMoves(board){
     }
     return false;
 }
+
+export { createEmptyBoard, createRandomBoard, isValidShot, updateBoard, isGameComplete } from './battleship.js';
