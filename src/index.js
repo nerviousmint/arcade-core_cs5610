@@ -87,3 +87,5 @@ export function hasMoves(board){
 }
 
 export { createEmptyBoard, createRandomBoard, isValidShot, updateBoard, isGameComplete } from './battleship.js';
+export { rollDice, isHigherBid, countMatching, resolveChallenge } from './liars-dice.js';
+

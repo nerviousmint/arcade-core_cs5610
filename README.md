@@ -1,6 +1,6 @@
 # arcade-core
 
-Board game logic for **2048** (slide, score, spawn, has-moves) and **Battleship** (10×10 board, ship placement, shots, win check).
+Board game logic for **2048** (slide, score, spawn, has-moves), **Battleship** (10×10 board, ship placement, shots, win check), and **Liar’s Dice** (roll, bid compare, wild ones, challenge).
 
 Requires Node.js.
 
@@ -67,3 +67,41 @@ console.log(isGameComplete(board));    // true when every ship cell has shot ===
 | `isGameComplete(board)` | `true` when every cell with a ship has `shot === 'hit'`. |
 
 Shots use **column `x`**, **row `y`** (same as ship placement in `createRandomBoard`).
+
+## Liar’s Dice
+
+Rules used in this package:
+
+- A bid is `{ quantity, face }` (`quantity` ≥ 1, `face` 1–6).
+- A raise is more dice, or the same count with a higher face. No Dudo “halve ones” rule.
+- Ones are wild: they count toward any face except 1.
+- On a challenge, the bid holds if matching dice ≥ the bid quantity (equal counts as a good bid).
+
+```js
+import {
+  rollDice,
+  isHigherBid,
+  countMatching,
+  resolveChallenge,
+} from '@irensuzy/arcade-core';
+
+const dice = rollDice(5); // optional: rollDice(5, rng) with () => number in [0, 1)
+
+isHigherBid({ quantity: 2, face: 3 }, null); // first bid
+isHigherBid({ quantity: 2, face: 4 }, { quantity: 2, face: 3 }); // same count, higher face
+
+const allDice = [1, 1, 5, 5, 3];
+countMatching(allDice, 5); // 4 (two 5s + two wild 1s)
+
+resolveChallenge({ quantity: 4, face: 5 }, allDice);
+// { matches: 4, bidHolds: true }
+```
+
+### API
+
+| Function | Description |
+|----------|-------------|
+| `rollDice(count, random?)` | `count` dice, each 1–6. `random` defaults to `Math.random`. |
+| `isHigherBid(bid, previousBid)` | `true` for the first bid (`previousBid` empty), or when the new bid raises quantity or face. |
+| `countMatching(allDice, face)` | How many dice match `face`. Ones are wild unless `face` is 1. |
+| `resolveChallenge(bid, allDice)` | `{ matches, bidHolds }`. `bidHolds` is `true` when `matches >= bid.quantity`. |
